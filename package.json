@@ -1,0 +1,54 @@
+{
+  "name": "ub-db",
+  "version": "1.0.0",
+  "description": "UB-DB - Comprehensive SQLite Database Visualizer by Abhijith Krishna G",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --debug",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "electron",
+    "database",
+    "sqlite",
+    "visualizer",
+    "db-manager"
+  ],
+  "author": "Abhijith Krishna G",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  },
+  "build": {
+    "appId": "com.dbvisualizer.electron",
+    "productName": "DB Visualizer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}

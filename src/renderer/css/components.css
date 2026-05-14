@@ -1,0 +1,516 @@
+/* ============================================================
+   UB-DB  —  Component Library
+   ============================================================ */
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 550;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: all var(--duration-fast) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn-sm {
+    padding: 3px var(--space-sm);
+    font-size: 0.75rem;
+    border-radius: var(--radius-sm);
+}
+
+.btn-large {
+    padding: var(--space-md) var(--space-xl);
+    font-size: 0.95rem;
+    border-radius: var(--radius-lg);
+}
+
+.btn-icon {
+    padding: var(--space-sm);
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+}
+
+/* — Button Variants — */
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: #fff;
+    border: none;
+    box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+    box-shadow: 0 4px 16px var(--accent-glow), 0 0 30px rgba(124, 92, 252, 0.15);
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+    filter: brightness(0.95);
+}
+
+.btn-secondary {
+    background: var(--bg-raised);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--text-muted);
+}
+
+.btn-success {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #16a34a;
+    border-color: #16a34a;
+    box-shadow: 0 2px 12px rgba(34, 197, 94, 0.3);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #e11d48;
+    border-color: #e11d48;
+    box-shadow: 0 2px 12px rgba(244, 63, 94, 0.3);
+}
+
+.btn-warning {
+    background: var(--warning);
+    color: #1a1400;
+    border-color: var(--warning);
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: #d97706;
+    border-color: #d97706;
+}
+
+.btn-info {
+    background: var(--info);
+    color: #002a3d;
+    border-color: var(--info);
+}
+
+.btn-info:hover:not(:disabled) {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    box-shadow: 0 2px 12px rgba(56, 189, 248, 0.3);
+}
+
+/* Ghost / Outline */
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* ============================================================
+   FORM COMPONENTS
+   ============================================================ */
+
+.form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-weight: 550;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    background: var(--bg-overlay);
+}
+
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ba1c0' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 32px;
+}
+
+/* — Column Row (Table Creation) — */
+.column-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto auto auto auto;
+    gap: var(--space-sm);
+    align-items: center;
+    margin-bottom: 2px;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--bg-raised);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.column-row:hover {
+    border-color: var(--border-strong);
+}
+
+.column-name,
+.column-type,
+.column-input,
+.column-select {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--bg-overlay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.column-name:focus,
+.column-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.column-row label,
+.column-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.column-row input[type="checkbox"] {
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+/* — Row Actions — */
+.row-actions {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.row-actions .btn {
+    padding: 2px var(--space-sm);
+    font-size: 0.72rem;
+    min-width: auto;
+}
+
+/* ============================================================
+   STATUS INDICATORS
+   ============================================================ */
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.status-connected {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.status-disconnected {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.status-loading {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+/* ============================================================
+   LOADING SPINNER
+   ============================================================ */
+
+.spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-left-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   DATA TYPE BADGES
+   ============================================================ */
+
+.data-type {
+    display: inline-block;
+    padding: 1px var(--space-sm);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.data-type.text     { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+.data-type.integer  { background: rgba(34, 197, 94, 0.15);  color: #4ade80; }
+.data-type.real     { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.data-type.blob     { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+.data-type.numeric  { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
+
+/* — Constraint Badges — */
+.constraint {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.constraint.primary-key {
+    color: var(--warning);
+}
+
+.constraint.not-null {
+    color: var(--info);
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-2xl);
+    color: var(--text-muted);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    opacity: 0.4;
+}
+
+.empty-state h3 {
+    margin-bottom: var(--space-sm);
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    margin-bottom: var(--space-lg);
+    font-size: 0.88rem;
+}
+
+/* ============================================================
+   TOOLTIP
+   ============================================================ */
+
+.tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--bg-overlay);
+    color: var(--text-primary);
+    font-size: 0.72rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all var(--duration-fast) var(--ease-out);
+    z-index: 100;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+}
+
+.tooltip:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+
+.alert {
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-md);
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: rgba(34, 197, 94, 0.25);
+}
+
+.alert-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: rgba(244, 63, 94, 0.25);
+}
+
+.alert-warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: rgba(245, 158, 11, 0.25);
+}
+
+.alert-info {
+    background: var(--info-bg);
+    color: var(--info);
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--bg-raised);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--accent-gradient);
+    transition: width 0.3s var(--ease-out);
+    border-radius: var(--radius-full);
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--border);
+}
+
+.card-body {
+    padding: var(--space-lg);
+}
+
+.card-footer {
+    padding: var(--space-lg);
+    border-top: 1px solid var(--border);
+    background: var(--bg-raised);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* ============================================================
+   REMOVE COLUMN BUTTON
+   ============================================================ */
+
+.remove-column-btn {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 3px var(--space-sm);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 600;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.remove-column-btn:hover {
+    background: #e11d48;
+    box-shadow: 0 2px 8px rgba(244, 63, 94, 0.3);
+}

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UB-DB - Database Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/enhanced-ui.css">
+    <!-- Theme CSS will be loaded dynamically by simple-theme-manager.js -->
+</head>
+<body>
+    <div id="app">
+        <!-- Custom Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar-left">
+                <span class="app-icon">🗄️</span>
+                <span class="app-name">UB-DB</span>
+            </div>
+            <div class="title-bar-center">
+                <button class="title-btn" id="theme-toggle-btn" title="Toggle Theme">
+                    <span>🌙</span>
+                </button>
+                <button class="title-btn" id="settings-btn" title="Settings">
+                    <span>⚙️</span>
+                </button>
+                <button class="title-btn" id="history-btn" title="History">
+                    <span>📝</span>
+                </button>
+                <button class="title-btn" id="help-btn" title="Help">
+                    <span>❓</span>
+                </button>
+                <button class="title-btn" id="about-btn" title="About UB-DB">
+                    <span>ℹ️</span>
+                </button>
+            </div>
+            <div class="title-bar-right">
+                <button class="title-btn minimize-btn" id="minimize-btn" title="Minimize">
+                    <span>➖</span>
+                </button>
+                <button class="title-btn maximize-btn" id="maximize-btn" title="Maximize">
+                    <span id="maximize-icon">🔳</span>
+                </button>
+                <button class="title-btn close-btn" id="close-btn" title="Close">
+                    <span>✖️</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="app-icon">🗄️</span>
+                    UB-DB - SQLite Database Visualizer
+                    <small class="text-muted">by Abhijith Krishna G</small>
+                </h1>
+                <div class="header-info">
+                    <span id="db-status" class="db-status">No database loaded</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Tables</h3>
+                    <button id="refresh-btn" class="btn btn-icon" title="Refresh">
+                        <span>🔄</span>
+                    </button>
+                </div>
+                <div class="sidebar-content">
+                    <div id="no-database" class="no-content">
+                        <p>Open a database file to get started</p>
+                        <button id="open-db-btn" class="btn btn-primary">Open Database</button>
+                    </div>
+                    <ul id="tables-list" class="tables-list" style="display: none;"></ul>
+                </div>
+                <div class="sidebar-footer">
+                    <button id="create-table-btn" class="btn btn-secondary" style="display: none;">
+                        Create Table
+                    </button>
+                    <button id="show-relationships-btn" class="btn btn-info" style="display: none;">
+                        View Relationships
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content">
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="welcome-content">
+                        <h2>Welcome to UB-DB</h2>
+                        <p>A comprehensive tool for viewing and managing SQLite databases</p>
+                        <div class="welcome-actions">
+                            <button id="welcome-open-btn" class="btn btn-primary btn-large">
+                                Open Database File
+                            </button>
+                        </div>
+                        <div class="features">
+                            <div class="feature">
+                                <span class="feature-icon">👁️</span>
+                                <h3>Visualize</h3>
+                                <p>View table structures and data with ease</p>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✏️</span>
+                                <h3>Edit</h3>
+                                <p>Add, update, and delete records directly</p>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">🛠️</span>
+                                <h3>Manage</h3>
+                                <p>Create and modify table structures</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="table-view" class="table-view" style="display: none;">
+                    <!-- Table Header -->
+                    <div class="table-header">
+                        <div class="table-title-section">
+                            <h2 id="table-title">Table Name</h2>
+                            <div class="table-actions">
+                                <button id="add-row-btn" class="btn btn-success">Add Row</button>
+                                <button id="export-btn" class="btn btn-secondary">Export</button>
+                                <button id="table-info-btn" class="btn btn-info">Table Info</button>
+                                <button id="drop-table-btn" class="btn btn-danger">Drop Table</button>
+                            </div>
+                        </div>
+                        <div class="table-stats">
+                            <span id="row-count">0 rows</span>
+                            <span class="separator">|</span>
+                            <span id="column-count">0 columns</span>
+                        </div>
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="table-controls">
+                        <div class="search-section">
+                            <input type="text" id="search-input" placeholder="Search in table..." class="search-input">
+                            <button id="search-btn" class="btn btn-icon">🔍</button>
+                        </div>
+                        <div class="pagination-controls">
+                            <select id="rows-per-page" class="form-select">
+                                <option value="50">50 rows</option>
+                                <option value="100" selected>100 rows</option>
+                                <option value="200">200 rows</option>
+                                <option value="500">500 rows</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Table Content -->
+                    <div class="table-container">
+                        <table id="data-table" class="data-table">
+                            <thead id="table-head"></thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button id="prev-page" class="btn btn-secondary">Previous</button>
+                        <span id="page-info" class="page-info">Page 1 of 1</span>
+                        <button id="next-page" class="btn btn-secondary">Next</button>
+                    </div>
+                </div>
+
+                <!-- Query Editor -->
+                <div id="query-view" class="query-view" style="display: none;">
+                    <div class="query-header">
+                        <h2>SQL Query Editor</h2>
+                        <button id="close-query-btn" class="btn btn-secondary">Close</button>
+                    </div>
+                    <div class="query-editor">
+                        <textarea id="query-input" placeholder="Enter your SQL query here..." class="query-textarea"></textarea>
+                        <div class="query-actions">
+                            <button id="execute-query-btn" class="btn btn-primary">Execute Query</button>
+                            <button id="clear-query-btn" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                    <div id="query-results" class="query-results" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="results-container">
+                            <table id="query-table" class="data-table">
+                                <thead id="query-head"></thead>
+                                <tbody id="query-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Quick Actions Toolbar -->
+        <div class="toolbar">
+            <button id="sql-query-btn" class="btn btn-info" style="display: none;">SQL Query</button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Relationship Diagram Modal -->
+    <div id="relationship-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3>Database Relationships</h3>
+                <button type="button" class="btn-close" id="close-relationship-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="relationship-diagram" class="relationship-diagram"></div>
+                <div class="relationship-controls">
+                    <button class="btn btn-secondary" id="refresh-relationships">Refresh</button>
+                    <button class="btn btn-primary" id="export-diagram">Export Diagram</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3>Help - DB Visualizer</h3>
+                <button type="button" class="btn-close" id="close-help-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-content">
+                    <h4>Getting Started</h4>
+                    <ul>
+                        <li><strong>Open Database:</strong> Click "Open Database" or press Ctrl+O to load a SQLite file</li>
+                        <li><strong>Browse Tables:</strong> Use the sidebar to navigate through your database tables</li>
+                        <li><strong>View Data:</strong> Click on any table to see its contents and structure</li>
+                    </ul>
+                    
+                    <h4>Table Operations</h4>
+                    <ul>
+                        <li><strong>Create Table:</strong> Click "Create Table" to design a new table with columns</li>
+                        <li><strong>Edit Data:</strong> Double-click any cell to edit data directly</li>
+                        <li><strong>Add Rows:</strong> Use the "Add Row" button to insert new records</li>
+                        <li><strong>Delete Rows:</strong> Select rows and use the delete button</li>
+                    </ul>
+                    
+                    <h4>Advanced Features</h4>
+                    <ul>
+                        <li><strong>Relationships:</strong> View table relationships and foreign keys</li>
+                        <li><strong>SQL Queries:</strong> Execute custom SQL queries in the query editor</li>
+                        <li><strong>Export Data:</strong> Export table data to CSV or JSON formats</li>
+                    </ul>
+                    
+                    <h4>Keyboard Shortcuts</h4>
+                    <ul>
+                        <li><strong>Ctrl+O:</strong> Open Database</li>
+                        <li><strong>Ctrl+T:</strong> Create New Table</li>
+                        <li><strong>F5:</strong> Refresh Current View</li>
+                        <li><strong>Ctrl+Q:</strong> Quit Application</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>About DB Visualizer</h3>
+                <button type="button" class="btn-close" id="close-about-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <div class="app-info">
+                        <div class="app-logo">🗄️</div>
+                        <h2>DB Visualizer</h2>
+                        <p class="version">Version 1.0.0</p>
+                        <p class="description">A comprehensive SQLite database viewer and editor built with Electron</p>
+                    </div>
+                    
+                    <div class="features-list">
+                        <h4>Features</h4>
+                        <ul>
+                            <li>✅ SQLite Database Visualization</li>
+                            <li>✅ Table Management & CRUD Operations</li>
+                            <li>✅ Relationship Diagram Viewer</li>
+                            <li>✅ Custom SQL Query Execution</li>
+                            <li>✅ Data Export Capabilities</li>
+                            <li>✅ Modern, Responsive Interface</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tech-stack">
+                        <h4>Built With</h4>
+                        <ul>
+                            <li>Electron - Cross-platform desktop framework</li>
+                            <li>SQL.js - JavaScript SQLite library</li>
+                            <li>HTML5/CSS3/JavaScript - Modern web technologies</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="credits">
+                        <p>© 2025 DB Visualizer. Built with ❤️ for database management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Create Table Modal -->
+    <div id="create-table-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Table</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-table-form">
+                    <div class="form-group">
+                        <label for="table-name">Table Name:</label>
+                        <input type="text" id="table-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Columns:</label>
+                        <div id="columns-container">
+                            <div class="column-row">
+                                <input type="text" class="column-name" placeholder="Column name" required>
+                                <select class="column-type">
+                                    <option value="TEXT">TEXT</option>
+                                    <option value="INTEGER">INTEGER</option>
+                                    <option value="REAL">REAL</option>
+                                    <option value="BLOB">BLOB</option>
+                                    <option value="NUMERIC">NUMERIC</option>
+                                </select>
+                                <label><input type="checkbox" class="column-pk"> Primary Key</label>
+                                <label><input type="checkbox" class="column-nn"> Not Null</label>
+                                <button type="button" class="btn btn-danger btn-sm remove-column">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" id="add-column-btn" class="btn btn-secondary">Add Column</button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-create-table">Cancel</button>
+                <button type="submit" form="create-table-form" class="btn btn-primary">Create Table</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Row Modal -->
+    <div id="edit-row-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="edit-modal-title">Edit Row</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-row-form">
+                    <div id="edit-fields-container"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-edit-row">Cancel</button>
+                <button type="submit" form="edit-row-form" class="btn btn-primary" id="save-row-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Info Modal -->
+    <div id="table-info-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Table Information</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="table-info-content"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="close-table-info">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/enhanced-ui.js"></script>
+    <script src="js/enhanced-table-manager.js"></script>
+    <script src="js/simple-theme-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/table-manager.js"></script>
+    <script src="js/modal-manager.js"></script>
+    <script src="js/query-editor.js"></script>
+    
+    <!-- Initialize the application -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, initializing UB-DB...');
+            
+            // Ensure app element is visible
+            const appElement = document.getElementById('app');
+            if (appElement) {
+                appElement.style.display = 'block';
+                appElement.style.visibility = 'visible';
+                console.log('App element made visible');
+            }
+            
+            if (!window.app) {
+                window.app = new App();
+                console.log('UB-DB App initialized successfully');
+            } else {
+                console.log('App already initialized, skipping...');
+            }
+        });
+    </script>
+</body>
+</html>

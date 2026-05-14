@@ -1,0 +1,208 @@
+/* Dark Theme CSS */
+/* UB-DB Dark Theme by Abhijith Krishna G */
+
+:root {
+    /* Primary Colors */
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --secondary-color: #94a3b8;
+    
+    /* Background Colors */
+    --background-color: #0f172a;
+    --surface-color: #1e293b;
+    --card-background: #1e293b;
+    
+    /* Border Colors */
+    --border-color: #334155;
+    --border-hover: #475569;
+    
+    /* Text Colors */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+    --text-inverse: #1e293b;
+    
+    /* Status Colors */
+    --success-color: #22c55e;
+    --warning-color: #fbbf24;
+    --error-color: #f87171;
+    --info-color: #60a5fa;
+    
+    /* Shadows */
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    --shadow-medium: rgba(0, 0, 0, 0.4);
+    --shadow-heavy: rgba(0, 0, 0, 0.6);
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-medium: 0.3s ease;
+    
+    /* Layout */
+    --border-radius: 8px;
+    --header-height: 40px;
+}
+
+/* Body and base styles */
+body {
+    background-color: var(--background-color) !important;
+    color: var(--text-primary) !important;
+    transition: background-color var(--transition-medium), color var(--transition-medium);
+}
+
+/* App container */
+#app {
+    background-color: var(--background-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* All main containers */
+.welcome-screen, .table-view, .query-view {
+    background-color: var(--background-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Footer and bottom areas */
+.footer, .status-bar, .bottom-bar {
+    background-color: var(--surface-color) !important;
+    border-top: 1px solid var(--border-color) !important;
+}
+
+/* Any remaining white backgrounds */
+div, section, main {
+    background-color: inherit;
+}
+
+/* Title bar */
+.title-bar {
+    background-color: var(--surface-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Welcome screen specific */
+.welcome-cards .feature-card {
+    background-color: var(--card-background) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.feature-card h3 {
+    color: var(--text-primary) !important;
+}
+
+.feature-card p {
+    color: var(--text-secondary) !important;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--surface-color);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Main content */
+.main-content {
+    background-color: var(--background-color);
+}
+
+/* Cards and surfaces */
+.card, .modal-content, .table-container {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-light);
+}
+
+/* Buttons */
+.btn {
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+}
+
+.btn:hover {
+    background-color: var(--border-hover);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-inverse);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Inputs */
+input, select, textarea {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Tables */
+table {
+    background-color: var(--card-background);
+}
+
+th {
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--border-color);
+}
+
+td {
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+tr:hover {
+    background-color: var(--background-color);
+}
+
+/* Modals */
+.modal {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-header {
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-body {
+    background-color: var(--card-background);
+}
+
+.modal-footer {
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Toast notifications */
+.toast {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-medium);
+}
+
+.toast.success {
+    border-left: 4px solid var(--success-color);
+}
+
+.toast.error {
+    border-left: 4px solid var(--error-color);
+}
+
+.toast.warning {
+    border-left: 4px solid var(--warning-color);
+}
+
+.toast.info {
+    border-left: 4px solid var(--info-color);
+}
